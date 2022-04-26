@@ -80,5 +80,58 @@ Source: https://github.com/openai/gym/blob/master/gym/envs/classic_control/cartp
 
 
 # PROJECT IDEA
+ ## Introduction of  Curriculum Learning (CL), within the aspects of Reinforcement learning. ​
+- What is CL?
+CL involves designing a curriculum (which can be something as simple as a sequence of subtasks) for the RL agent, which improves it’s learning
+CL has shown to expedite the speed of convergence, but it may or may not affect the final performance[1]
+Curriculum Learning → Automatic Curriculum Learning​
 
-![image](https://user-images.githubusercontent.com/56117150/165375611-ca2fb335-636a-4bb1-8825-a08a1860afe3.png)
+Designing a curricula can be cumbersome and non-intuitive in certain scenarios; Manual Curriculum design is not always an option
+We try to automate this process by employing Automatic Curriculum Learning in existing Reinforcement Learning algorithms
+Idea is to design a teacher agent that looks at the performance of the student agent (RL agent here) and provides it with a curricula (set of tasks or subtasks ) that can improve its learning
+
+- Not that straightforward
+Teacher agent is supposed to be all-knowing such that it can design a curricula that improves student’s perf.
+But teacher also learns along with the student during an environment
+Thus, concurrent learning of student and teacher agent takes place in tandem
+## INTUITION BEHIND CL
+- The idea of Curriculum learning is to break problem into incremental stages of smaller/easier problems to essentially solve the problem in “steps”
+
+- Idea sounds familiar?
+Reinforcement learning algorithms are based on incremental rewards that are given for choosing the right action in any given an action-state pair.​
+
+- Curriculum learning involves breaking those rewards to maximize the reward gain.
+
+- We use Teacher-Student Curriculum Learning (TSCL) Model​
+
+- Teacher-Guided Curriculum​
+The student is the RL agent handling the actual task,
+the teacher agent designs the strategy for selecting the task.
+The student's goal is to master a complex task that may be difficult to learn directly.
+To make this task easier to learn, teacher agents guide students through the training process by selecting appropriate subtasks 
+
+# Proposed Method: Automatic Curriculum Learning 
+
+- ACL algorithm that we propose here has two agents: student agent, and the teacher agent
+
+Student agent:
+RL agent which run the desired task/plays the game
+Teacher agent:
+tells student how it performed on the current task
+then based on some heuristics, it instructs the student agent on what task to perform next such that it’s learning will could be sped up
+
+How the student performed on the instructed task/subtask is used to improve the teacher model
+
+The improved teacher model then provides the student agent with the appropriate reinforcement/punishment such that student can improve
+
+
+- Algorithm steps:
+1. We’ll call the output of the teacher agent as improvement
+2. improvement basically measures the direction that the student agent is taking
+3. Embedded in it is the measure of quality of the action taken by the student
+4. improvement is then used to calculate the reinforcement signal for the student agent
+5. This reinforcement signal helps student agent learn what task to perform next
+6. Taking this as the target, student agent’s learning is improved!
+
+
+
