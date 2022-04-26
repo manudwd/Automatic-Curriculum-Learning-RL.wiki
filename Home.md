@@ -76,3 +76,4 @@ Cart Position is more than 24
 
 Episode length is greater than 500
 
+Source: https://github.com/openai/gym/blob/master/gym/envs/classic_control/cartpole.py
